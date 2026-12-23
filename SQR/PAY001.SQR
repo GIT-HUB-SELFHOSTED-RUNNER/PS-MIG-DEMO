@@ -1,0 +1,7 @@
+
+! SQR Program: PAY001
+! Version: 1.0
+
+BEGIN-PROGRAM
+   DISPLAY ' Version 1'
+END-PROGRAM
