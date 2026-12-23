@@ -1,7 +1,8 @@
 
 ! SQR Program: PAY001
-! Version: 1.0
+! Version: 2.0
 
 BEGIN-PROGRAM
-   DISPLAY ' Version 1'
+   DISPLAY ' Version 2'
+   DISPLAY 'Developer A Migration'
 END-PROGRAM
