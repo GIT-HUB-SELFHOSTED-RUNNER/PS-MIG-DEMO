@@ -1,5 +1,5 @@
 
-name: Self Hosted Runner Test
+name: PeopleSoft Migration Deployment POC
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
       - prod
 
 jobs:
-  test:
+  deploy:
     runs-on: [self-hosted, linux, x64]
 
     steps:
@@ -16,16 +16,34 @@ jobs:
 
       - name: Verify runner
         run: |
-          echo "Runner connected successfully"
-          echo "Hostname: $(hostname)"
+          echo "Running on: $(hostname)"
           echo "User: $(whoami)"
-          echo "Directory: $(pwd)"
-          ls -la
 
       - name: Deploy SQR files
         run: |
           mkdir -p /opt/peoplesoft-deploy/SQR
           cp SQR/*.SQR /opt/peoplesoft-deploy/SQR/
-          echo "Deployment completed"
+          echo "SQR deployment completed"
+
+      - name: Deploy COBOL files
+        run: |
+          mkdir -p /opt/peoplesoft-deploy/COBOL
+          cp COBOL/*.CBL /opt/peoplesoft-deploy/COBOL/
+          echo "COBOL source deployment completed"
+
+      - name: Deploy AE migration artifacts
+        run: |
+          mkdir -p /opt/peoplesoft-deploy/AE
+          cp AE/* /opt/peoplesoft-deploy/AE/
+          echo "AE artifact deployment completed"
+
+      - name: Verify deployment
+        run: |
+          echo "SQR files:"
           ls -l /opt/peoplesoft-deploy/SQR
-      
+
+          echo "COBOL files:"
+          ls -l /opt/peoplesoft-deploy/COBOL
+
+          echo "AE artifacts:"
+          ls -l /opt/peoplesoft-deploy/AE
