@@ -21,3 +21,11 @@ jobs:
           echo "User: $(whoami)"
           echo "Directory: $(pwd)"
           ls -la
+
+      - name: Deploy SQR files
+        run: |
+          mkdir -p /opt/peoplesoft-deploy/SQR
+          cp SQR/*.SQR /opt/peoplesoft-deploy/SQR/
+          echo "Deployment completed"
+          ls -l /opt/peoplesoft-deploy/SQR
+      
