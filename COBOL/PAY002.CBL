@@ -10,3 +10,4 @@ STOP RUN.
 chnaged for testing
 PEOPLESOFT DEMO ENVIRONMENT OF THE PEOPLESOFT
 Modified COBOL FOR TESTING PURPOSE
+Dec 31 is the last day of the yr
